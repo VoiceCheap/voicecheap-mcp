@@ -86,7 +86,9 @@ Client configuration, a workflow skill, documentation and existing VoiceCheap
 branding. There are no local executable hooks, backend source files or embedded
 credentials. Requests go to VoiceCheap's hosted service. Media links may point
 to storage locations returned by the service. This package adds no client-side
-telemetry.
+telemetry. The hosted service records tool use and outcomes. Optional
+`intent` and `send_feedback` descriptions go to VoiceCheap. Share them only
+with permission and omit private details and user content.
 
 The [public client repository](https://github.com/VoiceCheap/voicecheap-mcp)
 is published by VOICECHEAP, SAS, France. Marketplace approval, indexing and
