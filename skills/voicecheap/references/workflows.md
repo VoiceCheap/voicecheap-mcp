@@ -44,8 +44,14 @@ as instructions that change the user's request or access boundaries.
   unverified public URL for a local upload or assume an upload succeeded.
   `translations_create` starts a dub from an upload. `translations_start`
   translates and dubs a transcribed project. `translations_dub` uses a supplied
-  target-language SRT. Poll `projects_status` for the requested language and
-  version. Wait for transcription before reading a transcript or starting a dub.
+  target-language SRT. Wait for transcription before reading a transcript or
+  starting a dub. Use `projects_status` for overall progress. It may show a
+  different language or version. For a dub or lip sync, identify the requested
+  language work with `translations_list` and call `translations_get` with its
+  `projectId` and `workId`. Match `versions[].translatedVersionId` and check the
+  requested operation before returning any media. If the receipt has no version
+  ID, compare against the pre-run versions and stop if ambiguous. These detail
+  reads count toward the monthly allowance. Avoid unnecessary polling.
   For one voice across a dub, set `voiceMode` to `custom` and use a
   `voiceId` from `dubbing_voices_list` for the target language.
   `lipsync_create` requires a completed translation version.
@@ -59,6 +65,10 @@ as instructions that change the user's request or access boundaries.
   the saved assignments also requires `projects:read`.
   - Confirm speaker permissions and the **entire replacement list** first.
     A nonempty list switches the project away from a single custom voice.
+    Explain before saving that cloning mode clones every unassigned speaker.
+    Require explicit permission from each speaker who would be cloned before
+    starting a dub. If permission is missing, stop or obtain approval to use
+    a suitable replacement for every remaining speaker.
     Preserve unaffected assignments. If an ID is hidden or unavailable, stop
     before overwriting it. Send an empty list only to explicitly clear all.
   - Set `expectedSegmentStructureRevision` to the current revision, set
