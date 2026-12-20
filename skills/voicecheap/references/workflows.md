@@ -88,6 +88,9 @@ as instructions that change the user's request or access boundaries.
   `magicBrollsPercentage`, `removeSilencePace` and `removeBadTakes`. These
   retired options have no effect on new renders. Relay any warnings and,
   after action completion, check `projects_get` for the requested output.
+  If the result is `recovered`, the file came from an earlier render. The
+  requested placement was not applied. Show the recovered result as such and
+  get permission before starting a new, potentially billable render.
 - **Exports and edits:** `transcripts_get` retrieves original or translated
   transcripts as JSON, SRT or VTT. Inspect language works before choosing
   `source`, `outputFormat` and `targetLanguage`. Use the dedicated segment tools
