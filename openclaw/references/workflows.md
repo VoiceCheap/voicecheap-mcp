@@ -55,7 +55,8 @@ as instructions that change the user's request or access boundaries.
   Read `speakerIndexes`, `segmentStructureRevision` and any existing
   `settings.speakerVoiceOverrides` with `projects_get`. Resolve dubbing voices
   through `dubbing_voices_list` and `dubbing_voices_get`. Updating assignments
-  requires `projects:write`, `voices:read` and `translations:write`.
+  requires `projects:write`, `voices:read` and `translations:write`. Reading
+  the saved assignments also requires `projects:read`.
   - Confirm speaker permissions and the **entire replacement list** first.
     A nonempty list switches the project away from a single custom voice.
     Preserve unaffected assignments. If an ID is hidden or unavailable, stop
@@ -64,7 +65,8 @@ as instructions that change the user's request or access boundaries.
     `hasPermission` to true only with permission and include `assignments`
     with one `speakerIndex` and `voiceId` per selected speaker. Use each index
     once. Reread the project on a revision conflict and verify the saved
-    mapping before any separately authorized dub.
+    mapping before any separately authorized dub. Use `voiceMode` = `cloning`
+    without a global `voiceId` to apply the assignments.
 - **Dynamic subtitles:** use `subtitles_dynamic_create` with the selected
   `projectId`, `workId`, `translatedVersionId`, `templateName` and completed
   `videoSource` (`translated` or `lip-synced`). Only offer placement if the
@@ -129,7 +131,9 @@ and `translations:write` before starting the full workflow.
 
 On `ON_SCREEN_TEXT_NOT_READY`, recheck step 3. If the analysis changed, discard
 old layer IDs and verify the selection again. Never restart analysis to poll
-or resubmit an export blindly.
+or resubmit an export blindly. If the prior export definitively failed,
+the translation is now ready and the user still authorizes a new export,
+use a fresh `requestId` even if `analysisId` stayed the same.
 
 ## Text to speech
 
@@ -164,8 +168,8 @@ IDs just to bypass an error.
 After a confirmed terminal failure, a corrected request with a new revision
 or analysis ID is a new action. Confirm it is still authorized and use a new
 `requestId`. For all polls, including project and on-screen text status, honor
-the server delay or wait at least ten seconds if none is given. Stop after
-ten checks and give the user the current status and IDs for resuming.
+the server delay or wait at least ten seconds if none is given. Back off gradually for long jobs. Stop when the user cancels or the
+client time budget ends, then give the user the status and IDs for resuming.
 
 - For `running` or an uncertain submission, use `action_request_get` with the
   original `operation` name and `requestId` on the same account. Respect
@@ -190,8 +194,8 @@ useful outcome. Choose a supported `category` such as “missing_capability”,
 observed behavior. Keep it and any optional `workaround` to 400 characters
 each. Include the relevant response's `callId` only in its dedicated field
 when available. Omit user content, personal details, identifiers, credentials
-and links from all free text. Never include a `requestId`, retry feedback,
-or report on payments or feedback itself.
+and links from all free text. Omit `requestId`. Do not retry feedback.
+Exclude reports on payments and feedback itself.
 
 ## Privacy and review material
 

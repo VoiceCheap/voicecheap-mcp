@@ -23,4 +23,5 @@ voice without the user's specific authorization and the speaker's permission.
 
 Check the current input schema before promising per-speaker voices or
 subtitle placement. Confirm credit use before generation and check saved
-job status before retrying.
+job status before retrying. Only use `intent` or `send_feedback` with
+permission to share sanitized feedback. Omit private details and user content.
