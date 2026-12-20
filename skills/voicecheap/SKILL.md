@@ -1,6 +1,6 @@
 ---
 name: voicecheap
-description: Use when the user asks to connect to or work with their VoiceCheap account for audio/video or YouTube transcription, subtitles and chapters, speech and permitted voice creation, images and thumbnails, dubbing and lip sync, or authorized publishing and workspace actions.
+description: Use when the user asks to connect to or work with their VoiceCheap account for audio/video or YouTube transcription, subtitles and chapters, on-screen text translation, speech and permitted voice creation, images and thumbnails, dubbing and lip sync, or authorized publishing and workspace actions.
 ---
 
 # VoiceCheap workflows
@@ -20,3 +20,7 @@ Keep private account details, project identifiers, media links and credentials
 out of public listings and demonstrations. Use synthetic review content and
 only the permissions needed for that review. Never publish media or clone a
 voice without the user's specific authorization and the speaker's permission.
+
+Check the current input schema before promising per-speaker voices or
+subtitle placement. Confirm credit use before generation and check saved
+job status before retrying.
