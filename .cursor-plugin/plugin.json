@@ -1,7 +1,7 @@
 {
   "name": "voicecheap",
-  "version": "0.1.1",
-  "description": "Transcribe media; create subtitles, speech, voices, images and thumbnails; translate, dub and lip-sync video with VoiceCheap.",
+  "version": "0.1.2",
+  "description": "Transcribe media, translate on-screen text, add subtitles, dub and lip-sync video, and create speech, voices, images and thumbnails with VoiceCheap.",
   "homepage": "https://www.voicecheap.ai/docs/ai/model-context-protocol",
   "keywords": [
     "voicecheap",
@@ -12,7 +12,8 @@
     "voicecheap images",
     "voicecheap thumbnails",
     "voicecheap dubbing",
-    "voicecheap lip sync"
+    "voicecheap lip sync",
+    "voicecheap on-screen text"
   ],
   "logo": "assets/voicecheap.png",
   "author": {

@@ -1,7 +1,7 @@
 {
   "name": "voicecheap",
-  "version": "0.1.1",
-  "description": "Transcribe media; create subtitles, speech, voices, images and thumbnails; translate, dub and lip-sync video with VoiceCheap.",
+  "version": "0.1.2",
+  "description": "Transcribe media, translate on-screen text, add subtitles, dub and lip-sync video, and create speech, voices, images and thumbnails with VoiceCheap.",
   "mcpServers": {
     "voicecheap": {
       "httpUrl": "https://api.voicecheap.ai/mcp"
