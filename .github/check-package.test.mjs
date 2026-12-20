@@ -59,7 +59,7 @@ test('both skills ship the same workflows and resolve local references', () => {
   const workflows = read('skills/voicecheap/references/workflows.md');
   assert.ok(workflows.trim());
   for (const folder of ['skills/voicecheap', 'openclaw']) {
-    const skill = read(folder + '/SKILL.md');
+    const skill = read(folder + '/SKILL.md').replaceAll('\r\n', '\n');
     assert.match(skill, /^---\nname: voicecheap\ndescription: .+\n---\n/);
     assert.doesNotMatch(skill, /^allowed-tools:/m);
     assert.ok(skill.includes('(references/workflows.md)') && skill.includes(endpoint));
