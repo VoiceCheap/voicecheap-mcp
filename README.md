@@ -46,6 +46,7 @@ and privacy choice. Connecting an account does not make its videos public.
 
 ## Clients
 
+- ChatGPT has a published plugin. Open the [VoiceCheap plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6ad36f507cf88191851e20835907ab60) and select Connect.
 - Cursor uses `.cursor-plugin/plugin.json` and `mcp.json`.
 - Grok Build uses `.grok-plugin/plugin.json` and `.mcp.json`.
 - Gemini CLI supports `gemini extensions install https://github.com/VoiceCheap/voicecheap-mcp`.
